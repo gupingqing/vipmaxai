@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Abstract pearl and pale blue spheres arranged in a curved composition">
+  <defs>
+    <radialGradient id="canvasLight" cx="72%" cy="30%" r="82%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.58" stop-color="#fbfbfc"/>
+      <stop offset="1" stop-color="#f5f5f7"/>
+    </radialGradient>
+
+    <radialGradient id="shadowSoft" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7f8d9b" stop-opacity="0.24"/>
+      <stop offset="0.58" stop-color="#9aa6b3" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#c9d0d7" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="pearlLarge" cx="30%" cy="22%" r="82%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.2" stop-color="#fdfdfd"/>
+      <stop offset="0.54" stop-color="#edf0f3"/>
+      <stop offset="0.8" stop-color="#d2d8de"/>
+      <stop offset="1" stop-color="#aeb8c2"/>
+    </radialGradient>
+
+    <radialGradient id="paleBlue" cx="30%" cy="20%" r="82%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.24" stop-color="#f5f9fd"/>
+      <stop offset="0.58" stop-color="#d8e7f4"/>
+      <stop offset="0.82" stop-color="#b6cfe5"/>
+      <stop offset="1" stop-color="#8eafcc"/>
+    </radialGradient>
+
+    <radialGradient id="silverPearl" cx="31%" cy="21%" r="82%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.23" stop-color="#f7f8f9"/>
+      <stop offset="0.58" stop-color="#dfe3e7"/>
+      <stop offset="0.84" stop-color="#bdc4cb"/>
+      <stop offset="1" stop-color="#929ca6"/>
+    </radialGradient>
+
+    <radialGradient id="mutedAppleBlue" cx="29%" cy="20%" r="82%">
+      <stop offset="0" stop-color="#f9fcff"/>
+      <stop offset="0.23" stop-color="#dcebf8"/>
+      <stop offset="0.58" stop-color="#9fc4e7"/>
+      <stop offset="0.84" stop-color="#6f9dca"/>
+      <stop offset="1" stop-color="#4778a8"/>
+    </radialGradient>
+
+    <radialGradient id="pearlLower" cx="31%" cy="22%" r="82%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.22" stop-color="#fcfcfd"/>
+      <stop offset="0.56" stop-color="#e9edf1"/>
+      <stop offset="0.82" stop-color="#cbd2d9"/>
+      <stop offset="1" stop-color="#a1acb7"/>
+    </radialGradient>
+
+    <radialGradient id="specular" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="0.48" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="softReflection" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#canvasLight)"/>
+
+  <g>
+    <ellipse cx="1220" cy="590" rx="154" ry="29" fill="url(#shadowSoft)"/>
+    <ellipse cx="1272" cy="405" rx="108" ry="21" fill="url(#shadowSoft)"/>
+    <ellipse cx="1382" cy="342" rx="76" ry="15" fill="url(#shadowSoft)"/>
+    <ellipse cx="1442" cy="443" rx="56" ry="12" fill="url(#shadowSoft)"/>
+    <ellipse cx="1382" cy="633" rx="112" ry="22" fill="url(#shadowSoft)"/>
+
+    <circle cx="1190" cy="455" r="132" fill="url(#pearlLarge)"/>
+    <ellipse cx="1150" cy="402" rx="52" ry="38" fill="url(#specular)"/>
+    <ellipse cx="1218" cy="548" rx="70" ry="22" fill="url(#softReflection)" opacity="0.36"/>
+
+    <circle cx="1252" cy="304" r="94" fill="url(#paleBlue)"/>
+    <ellipse cx="1222" cy="266" rx="34" ry="24" fill="url(#specular)"/>
+    <ellipse cx="1272" cy="370" rx="48" ry="14" fill="url(#softReflection)" opacity="0.42"/>
+
+    <circle cx="1364" cy="270" r="68" fill="url(#silverPearl)"/>
+    <ellipse cx="1341" cy="244" rx="23" ry="16" fill="url(#specular)"/>
+    <ellipse cx="1378" cy="318" rx="34" ry="10" fill="url(#softReflection)" opacity="0.4"/>
+
+    <circle cx="1422" cy="386" r="50" fill="url(#mutedAppleBlue)"/>
+    <ellipse cx="1405" cy="367" rx="16" ry="12" fill="url(#specular)"/>
+    <ellipse cx="1433" cy="421" rx="24" ry="8" fill="url(#softReflection)" opacity="0.32"/>
+
+    <circle cx="1352" cy="539" r="92" fill="url(#pearlLower)"/>
+    <ellipse cx="1324" cy="505" rx="32" ry="23" fill="url(#specular)"/>
+    <ellipse cx="1372" cy="602" rx="46" ry="14" fill="url(#softReflection)" opacity="0.34"/>
+
+    <ellipse cx="1322" cy="512" rx="18" ry="6" fill="none" stroke="#ffffff" stroke-opacity="0.36" stroke-width="3"/>
+    <ellipse cx="1412" cy="380" rx="9" ry="3" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="2"/>
+  </g>
+</svg>
