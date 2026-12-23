@@ -17,14 +17,14 @@
 <meta property="og:title" content="Max AI · 和 AI 一起，重新发现日常">
 <meta property="og:description" content="从一顿晚饭、一场面试，到一个虚构的世界。记录人和 AI 一起完成的五种日常尝试。">
 <meta property="og:url" content="https://vipmaxai.com/">
-<meta property="og:image" content="https://vipmaxai.com/assets/social-motion-abstract.png">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="600">
+<meta property="og:image" content="https://vipmaxai.com/assets/social-douyin-city.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 <meta property="og:image:alt" content="Max AI：和 AI 一起，重新发现日常">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Max AI · 和 AI 一起，重新发现日常">
 <meta name="twitter:description" content="从一顿晚饭、一场面试，到一个虚构的世界。记录人和 AI 一起完成的五种日常尝试。">
-<meta name="twitter:image" content="https://vipmaxai.com/assets/social-motion-abstract.png">
+<meta name="twitter:image" content="https://vipmaxai.com/assets/social-douyin-city.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,15 +95,15 @@ h2{font-size:clamp(26px,2.6vw,36px);letter-spacing:0;line-height:1.3}
 .follow h2{font-size:clamp(29px,3.1vw,42px);line-height:1.24;max-width:12.5em}
 .follow-copy>p:last-child{font-size:15px;color:#6e6e73;margin-top:16px;line-height:1.75;max-width:26em}
 .social-links{display:grid;grid-template-columns:1fr;gap:14px;padding-top:2px}
-.social-link{display:grid;grid-template-columns:30px minmax(0,1fr) clamp(96px,11vw,132px) 46px;align-items:center;gap:18px;min-height:0;padding:16px;border:1px solid #ececf0;border-radius:16px;background:#fff;text-align:left;box-shadow:0 10px 28px #17214012,0 2px 7px #17214008;transition:transform .2s,border-color .2s,box-shadow .2s}
-.social-index{font:11px/1.4 "SFMono-Regular",Consolas,"Liberation Mono",monospace;color:#a1a1a6;letter-spacing:.06em}
-.social-copy{min-width:0}
+.social-link{display:grid;grid-template-columns:30px minmax(120px,1fr) clamp(210px,24vw,290px) 46px;grid-template-areas:"index copy media arrow";align-items:center;gap:16px;min-height:0;padding:16px;border:1px solid #ececf0;border-radius:16px;background:#fff;text-align:left;box-shadow:0 10px 28px #17214012,0 2px 7px #17214008;transition:transform .2s,border-color .2s,box-shadow .2s}
+.social-index{grid-area:index;font:11px/1.4 "SFMono-Regular",Consolas,"Liberation Mono",monospace;color:#a1a1a6;letter-spacing:.06em}
+.social-copy{grid-area:copy;min-width:0}
 .social-copy strong,.social-copy span{display:block}
 .social-copy strong{font-size:clamp(26px,2.5vw,34px);font-weight:650;line-height:1.12;letter-spacing:0}
 .social-copy span{font-size:12px;color:#86868b;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.social-media{display:block;width:100%;aspect-ratio:8/5;overflow:hidden;border-radius:11px;background:#f5f5f7;box-shadow:0 3px 12px #17214014}
+.social-media{grid-area:media;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:11px;background:#f5f5f7;box-shadow:0 3px 12px #17214014}
 .social-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s}
-.social-arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d2d2d7;border-radius:50%;background:#fff;color:#6e6e73;transition:color .2s,background .2s,border-color .2s,transform .2s}
+.social-arrow{grid-area:arrow;display:grid;place-items:center;width:44px;height:44px;border:1px solid #d2d2d7;border-radius:50%;background:#fff;color:#6e6e73;transition:color .2s,background .2s,border-color .2s,transform .2s}
 .social-link:hover{border-color:#d8d8dd;transform:translateY(-3px);box-shadow:0 18px 40px #1721401c,0 5px 12px #1721400f}
 .social-link:hover .social-media img{transform:scale(1.035)}
 .social-link:hover .social-arrow{color:#fff;background:#1d1d1f;border-color:#1d1d1f;transform:translate(2px,-2px)}
@@ -129,6 +129,7 @@ article .next{color:var(--blue);margin-top:26px}
 .nojs{width:min(1120px,89%);margin:20px auto;color:#6a6a70;font-size:14px;text-align:center}
 @media(max-width:1050px){.grid{gap:12px}.copy{padding:14px 11px 18px}.caption{font-size:18px}.desc{font-size:13px}.wrap{width:92%}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.intro{padding-left:0}.hero{padding:30px 0}.intro p{font-size:15px}}
+@media(max-width:920px){.follow .wrap{grid-template-columns:1fr;gap:32px}}
 @media(max-width:720px){
 .wrap{width:89%}header .wrap{height:auto;flex-wrap:wrap;padding:14px 0 10px;gap:15px}nav{order:3;width:100%;gap:0;font-size:clamp(12px,3.45vw,15px)}nav button{padding:4px 0}
 .logo{font-size:22px}.contact{font-size:13px}.hero{display:flex;flex-direction:column-reverse;padding:5px 0 46px}.sculpture{width:min(66vw,285px)}
@@ -136,7 +137,7 @@ article .next{color:var(--blue);margin-top:26px}
 #channels{padding:32px 0 42px}.grid{grid-template-columns:repeat(2,1fr);margin-top:20px;gap:14px}.tile{border-radius:17px}
 .tile:last-child{grid-column:span 2;display:grid;align-items:center;grid-template-columns:calc(50% - 7px) 1fr}
 .copy{padding:14px 12px}.desc{font-size:clamp(12px,3.28vw,14px)}.caption{font-size:clamp(16px,4.5vw,20px)}.caption:after{font-size:19px;width:20px;height:20px;line-height:19px}
-.follow{padding:46px 0 54px}.follow .wrap{grid-template-columns:1fr;gap:32px}.follow h2{max-width:15em}.social-links{gap:12px}.social-link{grid-template-columns:22px minmax(0,1fr) 78px 38px;gap:10px;padding:12px;border-radius:14px}.social-copy span{font-size:11px;margin-top:4px}.social-media{border-radius:9px}.social-copy strong{font-size:clamp(23px,6.8vw,29px)}.social-arrow{width:36px;height:36px}.social-status{margin:14px 0 0 4px!important}
+.follow{padding:46px 0 54px}.follow .wrap{grid-template-columns:1fr;gap:32px}.follow h2{max-width:15em}.social-links{gap:12px}.social-link{grid-template-columns:22px minmax(0,1fr) 38px;grid-template-areas:"index copy arrow" "media media media";gap:10px;padding:12px;border-radius:14px}.social-copy span{font-size:11px;margin-top:4px}.social-media{border-radius:9px}.social-copy strong{font-size:clamp(23px,6.8vw,29px)}.social-arrow{width:36px;height:36px}.social-status{margin:14px 0 0 4px!important}
 iframe,img{max-width:100%}
 footer .wrap{justify-content:center;flex-direction:column;gap:5px}
 }
@@ -199,13 +200,13 @@ footer .wrap{justify-content:center;flex-direction:column;gap:5px}
 <button class="social-link" type="button" data-social="douyin" data-label="抖音">
 <span class="social-index" aria-hidden="true">01</span>
 <span class="social-copy"><strong>抖音</strong><span>短视频与日常实验</span></span>
-<span class="social-media" aria-hidden="true"><img src="assets/social-motion-abstract.png" width="960" height="600" loading="lazy" decoding="async" alt=""></span>
+<span class="social-media" aria-hidden="true"><img src="assets/social-douyin-city.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></span>
 <span class="social-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 </button>
 <button class="social-link" type="button" data-social="xiaohongshu" data-label="小红书">
 <span class="social-index" aria-hidden="true">02</span>
 <span class="social-copy"><strong>小红书</strong><span>图文笔记与幕后记录</span></span>
-<span class="social-media" aria-hidden="true"><img src="assets/social-notes-abstract.png" width="960" height="600" loading="lazy" decoding="async" alt=""></span>
+<span class="social-media" aria-hidden="true"><img src="assets/social-xiaohongshu-refined.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></span>
 <span class="social-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 </button>
 <p class="social-status" id="social-status" role="status" aria-live="polite">主页地址正在整理，也可以先通过邮件联系。</p>
