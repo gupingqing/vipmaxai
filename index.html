@@ -111,6 +111,7 @@ h2{font-size:clamp(26px,2.6vw,36px);letter-spacing:0;line-height:1.3}
 .social-status a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 footer{background:#fff}
 footer .wrap{font-size:13px;color:#65656a;padding:25px 0;gap:12px;flex-wrap:wrap}
+.footer-admin{font-size:12px;color:#929298}
 dialog{margin:auto;border:none;border-radius:28px;width:min(620px,92%);max-height:88dvh;padding:0;color:inherit;overscroll-behavior:contain}
 dialog::backdrop{background:#0b122551;backdrop-filter:blur(10px)}
 body:has(dialog[open]){overflow:hidden}
@@ -154,19 +155,19 @@ footer .wrap{justify-content:center;flex-direction:column;gap:5px}
 <button type="button" data-story="fantasy">幻想</button>
 <button type="button" data-story="reality">现实</button>
 </nav>
-<a class="contact" href="mailto:gupingqing@vipmaxai.com">联系我</a>
+<a class="contact" id="contact-link" href="mailto:gupingqing@vipmaxai.com">联系我</a>
 </div></header>
 <main>
 <section class="hero wrap">
 <div class="intro">
-<h1>和 <span>AI</span> 一起，<br>重新发现日常。</h1>
-<p>我是 Max。这里记录我和 AI 的五种尝试，<br>从一顿晚饭、一场面试，到一个虚构的世界。</p>
-<div class="actions"><a class="primary" href="#channels">探索栏目</a><button id="about">关于这里 <span aria-hidden="true">›</span></button></div>
+<h1 id="hero-title">和 <span>AI</span> 一起，<br>重新发现日常。</h1>
+<p id="hero-intro">我是 Max。这里记录我和 AI 的五种尝试，<br>从一顿晚饭、一场面试，到一个虚构的世界。</p>
+<div class="actions"><a class="primary" id="hero-primary" href="#channels">探索栏目</a><button id="about">关于这里 <span aria-hidden="true">›</span></button></div>
 </div>
 <img class="sculpture" src="assets/hero-ai.jpg" width="512" height="512" alt="" fetchpriority="high" aria-hidden="true">
 </section>
 <section id="channels"><div class="wrap">
-<h2>五个栏目</h2>
+<h2 id="channels-title">五个栏目</h2>
 <div class="grid">
 <button class="tile" type="button" data-story="food">
 <span class="pic" style="--x:50%;--y:1%"></span>
@@ -192,9 +193,9 @@ footer .wrap{justify-content:center;flex-direction:column;gap:5px}
 </div></section>
 <section class="follow" id="follow" aria-labelledby="follow-title"><div class="wrap">
 <div class="follow-copy">
-<p class="eyebrow">继续关注</p>
+<p class="eyebrow" id="follow-eyebrow">继续关注</p>
 <h2 id="follow-title">在抖音和小红书，<br>继续见面。</h2>
-<p>短视频、生活实验和幕后笔记，记录 AI 的日常。</p>
+<p id="follow-description">短视频、生活实验和幕后笔记，记录 AI 的日常。</p>
 </div>
 <div class="social-links" aria-label="社交平台">
 <button class="social-link" type="button" data-social="douyin" data-label="抖音">
@@ -213,7 +214,7 @@ footer .wrap{justify-content:center;flex-direction:column;gap:5px}
 </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Max AI · 栏目配图由 AI 生成</span><a href="mailto:gupingqing@vipmaxai.com">gupingqing@vipmaxai.com</a></div></footer>
+<footer><div class="wrap"><span id="footer-copy">© 2026 Max AI · 栏目配图由 AI 生成</span><a id="footer-email" href="mailto:gupingqing@vipmaxai.com">gupingqing@vipmaxai.com</a><a class="footer-admin" href="admin.html">内容管理</a></div></footer>
 <dialog aria-labelledby="story-title">
 <form class="closebar" method="dialog"><button class="close" aria-label="关闭" autofocus>×</button></form>
 <article></article>
@@ -251,11 +252,148 @@ const about={name:'关于这里',slug:'about',type:'Max AI',title:'这是一本�
 body:`<p>你好，我是 Max。我想看看，给 AI 一张食材清单、一段工作难题，或半句没写完的故事，它会把我带到哪里。</p><p>美食和人力资源栏目分享可以自己试一试的方法。个人 Vlog 从拍摄脚本开始。幻想允许天马行空，现实则专门追问一句：这件事怎么核实？</p><p>本页是中文试刊，五篇内容均为示例。你可以在这里读到分镜脚本、短篇小说和练习，配图由 AI 生成。</p>`};
 const stories=new Map([...channels,about].map(item=>[item.slug,item]));
 const homeUrl=new URL('.',location.href).href;
-const defaultTitle=document.title;
+let defaultTitle=document.title;
 const canonical=document.querySelector('link[rel="canonical"]');
 const defaultCanonical=canonical.href;
 const dialog=document.querySelector('dialog');
 const socialProfiles={douyin:'',xiaohongshu:''};
+let contactEmail='gupingqing@vipmaxai.com';
+
+function escapeHtml(value){
+ return String(value??'').replace(/[&<>"']/g,character=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[character]));
+}
+
+function markdownToHtml(markdown){
+ return String(markdown||'').trim().split(/\n{2,}/).filter(Boolean).map(block=>{
+  const lines=block.split('\n');
+  let heading='';
+  if(lines[0].startsWith('### '))heading=lines.shift().slice(4).trim();
+  const content=escapeHtml(lines.join('\n')).replace(/\n/g,'<br>');
+  return `${heading?`<h3>${escapeHtml(heading)}</h3>`:''}${content?`<p>${content}</p>`:''}`;
+ }).join('');
+}
+
+function setMeta(selector,value){
+ const element=document.querySelector(selector);
+ if(element&&value)element.setAttribute('content',value);
+}
+
+function applyPublishedContent(data){
+ const site=data.site||{};
+ const hero=data.hero||{};
+ const follow=data.follow||{};
+ const aboutContent=data.about||{};
+ const channelContent=Array.isArray(data.channels)?data.channels:[];
+ const socialContent=Array.isArray(data.social)?data.social:[];
+
+ channelContent.forEach(saved=>{
+  const item=channels.find(channel=>channel.slug===saved.id);
+  if(!item)return;
+  item.name=saved.name||item.name;
+  item.desc=saved.desc||item.desc;
+  item.type=saved.type||item.type;
+  item.title=saved.title||item.title;
+  item.body=markdownToHtml(saved.body);
+  item.image=saved.image||'assets/max-ai-channels.jpg';
+  item.position=saved.position||'50% 50%';
+ });
+
+ Object.assign(about,{
+  type:aboutContent.type||about.type,
+  title:aboutContent.title||about.title,
+  body:aboutContent.body?markdownToHtml(aboutContent.body):about.body
+ });
+
+ if(site.title){
+  document.title=site.title;
+  defaultTitle=site.title;
+ }
+ if(site.description)setMeta('meta[name="description"]',site.description);
+ setMeta('meta[property="og:title"]',site.title);
+ setMeta('meta[property="og:description"]',site.description);
+ setMeta('meta[name="twitter:title"]',site.title);
+ setMeta('meta[name="twitter:description"]',site.description);
+ if(site.shareImage){
+  const shareUrl=new URL(site.shareImage,homeUrl).href;
+  setMeta('meta[property="og:image"]',shareUrl);
+  setMeta('meta[name="twitter:image"]',shareUrl);
+ }
+
+ const email=site.email||'';
+ if(email){
+  contactEmail=email;
+  const mailto=`mailto:${email}`;
+  document.querySelector('#contact-link').href=mailto;
+  const footerEmail=document.querySelector('#footer-email');
+  footerEmail.href=mailto;
+  footerEmail.textContent=email;
+ }
+ if(site.footer)document.querySelector('#footer-copy').textContent=site.footer;
+
+ const heroTitle=document.querySelector('#hero-title');
+ if(hero.accent){
+  heroTitle.innerHTML=`${escapeHtml(hero.titleBefore||'')} <span>${escapeHtml(hero.accent)}</span> ${escapeHtml(hero.titleAfter||'')}<br>${escapeHtml(hero.titleLine2||'')}`;
+ }
+ if(hero.intro)document.querySelector('#hero-intro').innerHTML=escapeHtml(hero.intro).replace(/\n/g,'<br>');
+ if(hero.primaryLabel)document.querySelector('#hero-primary').textContent=hero.primaryLabel;
+ if(hero.aboutLabel)document.querySelector('#about').innerHTML=`${escapeHtml(hero.aboutLabel)} <span aria-hidden="true">›</span>`;
+ if(hero.image)document.querySelector('.sculpture').src=hero.image;
+ if(data.channelsTitle)document.querySelector('#channels-title').textContent=data.channelsTitle;
+
+ document.querySelectorAll('nav [data-story]').forEach(button=>{
+  const item=channels.find(channel=>channel.slug===button.dataset.story);
+  if(item)button.textContent=item.name;
+ });
+ document.querySelectorAll('.tile[data-story]').forEach(button=>{
+  const item=channels.find(channel=>channel.slug===button.dataset.story);
+  if(!item)return;
+  const picture=button.querySelector('.pic');
+  button.querySelector('.caption').textContent=item.name;
+  button.querySelector('.desc').textContent=item.desc;
+  picture.style.backgroundImage=`url("${item.image}")`;
+  const usesContactSheet=/max-ai-channels\.(?:jpe?g|png)$/i.test(item.image);
+  picture.style.backgroundSize=usesContactSheet?'303% 202%':'cover';
+  picture.style.backgroundPosition=usesContactSheet?item.position:'50% 50%';
+ });
+
+ if(follow.eyebrow)document.querySelector('#follow-eyebrow').textContent=follow.eyebrow;
+ if(follow.title)document.querySelector('#follow-title').innerHTML=escapeHtml(follow.title).replace(/\n/g,'<br>');
+ if(follow.description)document.querySelector('#follow-description').textContent=follow.description;
+ if(follow.status)document.querySelector('#social-status').textContent=follow.status;
+
+ socialContent.forEach(saved=>{
+  socialProfiles[saved.id]=saved.url||'';
+  const button=document.querySelector(`[data-social="${saved.id}"]`);
+  if(!button)return;
+  button.dataset.label=saved.label||saved.id;
+  button.querySelector('.social-copy strong').textContent=saved.label||saved.id;
+  button.querySelector('.social-copy span').textContent=saved.description||'';
+  if(saved.image)button.querySelector('.social-media img').src=saved.image;
+ });
+
+ const schema=document.querySelector('script[type="application/ld+json"]');
+ if(schema){
+  try{
+   const structured=JSON.parse(schema.textContent);
+   const person=structured['@graph']?.find(node=>node['@type']==='Person');
+   if(person&&email)person.email=email;
+   schema.textContent=JSON.stringify(structured);
+  }catch{}
+ }
+}
+
+async function loadPublishedContent(){
+ try{
+  const response=await fetch(`content.json?v=${Date.now()}`,{cache:'no-store'});
+  if(!response.ok)return;
+  applyPublishedContent(await response.json());
+  if(stories.has(location.hash.slice(1)))syncStoryFromHash();
+ }catch(error){
+  console.warn('Content file could not be loaded.',error);
+ }
+}
 
 function storyUrl(slug){
  const url=new URL(homeUrl);
@@ -330,15 +468,18 @@ document.querySelectorAll('[data-social]').forEach(button=>{
  button.addEventListener('click',()=>{
   const label=button.dataset.label;
   const url=socialProfiles[button.dataset.social];
-  if(url){
+  let safeUrl=false;
+  try{safeUrl=['http:','https:'].includes(new URL(url).protocol)}catch{}
+  if(url&&safeUrl){
    window.open(url,'_blank','noopener,noreferrer');
    return;
   }
-  document.querySelector('#social-status').innerHTML=`${label}主页地址正在整理，也可以先<a href="mailto:gupingqing@vipmaxai.com?subject=${encodeURIComponent(`询问 Max AI 的${label}主页`)}">邮件联系我</a>。`;
+  document.querySelector('#social-status').innerHTML=`${escapeHtml(label)}主页地址正在整理，也可以先<a href="mailto:${escapeHtml(contactEmail)}?subject=${encodeURIComponent(`询问 Max AI 的${label}主页`)}">邮件联系我</a>。`;
  });
 });
 
 syncStoryFromHash();
+loadPublishedContent();
 </script>
 </body>
 </html>

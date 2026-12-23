@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5f5f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://api.github.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Max AI Studio</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/admin.css">
+<script src="assets/admin.js" defer></script>
+</head>
+<body>
+<svg class="icon-library" aria-hidden="true">
+<symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></symbol>
+<symbol id="icon-panels" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M9 9h12"/></symbol>
+<symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2"/><path d="m8.6 13.4 6.8 4.2"/></symbol>
+<symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+<symbol id="icon-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></symbol>
+<symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+<symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></symbol>
+<symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M6.1 9a7 7 0 0 1 11.7-2L20 9"/><path d="M17.9 15A7 7 0 0 1 6.2 17L4 15"/></symbol>
+<symbol id="icon-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+<symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="icon-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m10 14 11-11"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+<symbol id="icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></symbol>
+<symbol id="icon-x" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></symbol>
+</svg>
+
+<section class="login-view" id="login-view">
+<div class="login-panel">
+<div class="login-brand"><span>Max</span> AI Studio</div>
+<div class="login-heading">
+<span class="login-icon"><svg><use href="#icon-lock"></use></svg></span>
+<div><h1>连接你的网站</h1><p>使用 GitHub Token 登录内容编辑器。</p></div>
+</div>
+<form id="login-form">
+<label class="field">
+<span>GitHub Token</span>
+<span class="token-field">
+<input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." required>
+<button class="icon-button" id="toggle-token" type="button" aria-label="显示 Token" title="显示 Token"><svg><use href="#icon-eye"></use></svg></button>
+</span>
+</label>
+<div class="login-help">
+<p>需要 <code>gupingqing/vipmaxai</code> 仓库的 <strong>Contents: Read and write</strong> 权限。</p>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建 Token <svg><use href="#icon-external"></use></svg></a>
+</div>
+<p class="form-error" id="login-error" role="alert"></p>
+<button class="button primary wide" id="login-button" type="submit"><svg><use href="#icon-lock"></use></svg><span>安全连接</span></button>
+</form>
+<p class="login-note">Token 只保存在当前浏览器标签页的会话中，不写入网站文件。</p>
+</div>
+</section>
+
+<div class="studio" id="studio" hidden>
+<header class="topbar">
+<a class="studio-logo" href="admin.html"><span>Max</span> AI Studio</a>
+<div class="topbar-actions">
+<span class="sync-state" id="sync-state"><i></i><span>已同步</span></span>
+<a class="button quiet" href="/" target="_blank" rel="noopener"><svg><use href="#icon-eye"></use></svg><span>预览</span></a>
+<button class="icon-button" id="refresh-button" type="button" aria-label="刷新线上内容" title="刷新线上内容"><svg><use href="#icon-refresh"></use></svg></button>
+<button class="icon-button" id="logout-button" type="button" aria-label="退出登录" title="退出登录"><svg><use href="#icon-logout"></use></svg></button>
+</div>
+</header>
+
+<div class="studio-shell">
+<aside class="sidebar">
+<div class="account-box">
+<span class="account-avatar">M</span>
+<div><strong>Max AI</strong><span>gupingqing/vipmaxai</span></div>
+</div>
+<nav class="studio-nav" aria-label="编辑区域">
+<button class="nav-item active" type="button" data-view-target="home"><svg><use href="#icon-home"></use></svg><span>首页与品牌</span></button>
+<button class="nav-item" type="button" data-view-target="channels"><svg><use href="#icon-panels"></use></svg><span>五个栏目</span></button>
+<button class="nav-item" type="button" data-view-target="social"><svg><use href="#icon-share"></use></svg><span>抖音与小红书</span></button>
+<button class="nav-item" type="button" data-view-target="about"><svg><use href="#icon-info"></use></svg><span>关于与页脚</span></button>
+</nav>
+<div class="publish-box">
+<label class="compact-field"><span>提交说明</span><input id="publish-message" type="text" value="更新网站内容" maxlength="72"></label>
+<button class="button primary wide" id="save-button" type="button"><svg><use href="#icon-save"></use></svg><span>保存并发布</span></button>
+<p class="publish-note" id="publish-note">保存后会提交到 main 分支，并自动更新 GitHub Pages。</p>
+</div>
+</aside>
+
+<main class="workspace">
+<section class="editor-view active" data-view="home">
+<div class="view-heading"><div><p>首页</p><h2>品牌与首屏</h2></div><span class="view-tag">公开页面</span></div>
+<div class="form-section">
+<h3>网站信息</h3>
+<div class="form-grid">
+<label class="field span-2"><span>浏览器标题</span><input type="text" data-path="site.title" maxlength="90"></label>
+<label class="field span-2"><span>搜索与分享描述</span><textarea data-path="site.description" rows="3" maxlength="180"></textarea></label>
+</div>
+</div>
+<div class="form-section">
+<h3>首屏文案</h3>
+<div class="form-grid title-grid">
+<label class="field"><span>标题前缀</span><input type="text" data-path="hero.titleBefore"></label>
+<label class="field"><span>蓝色强调词</span><input type="text" data-path="hero.accent"></label>
+<label class="field"><span>第一行结尾</span><input type="text" data-path="hero.titleAfter"></label>
+<label class="field span-3"><span>第二行标题</span><input type="text" data-path="hero.titleLine2"></label>
+<label class="field span-2"><span>首屏介绍</span><textarea data-path="hero.intro" rows="3"></textarea><small>换行会原样显示在首页。</small></label>
+<label class="field"><span>主按钮文字</span><input type="text" data-path="hero.primaryLabel"></label>
+<label class="field"><span>关于按钮文字</span><input type="text" data-path="hero.aboutLabel"></label>
+</div>
+</div>
+<div class="form-section">
+<h3>图片</h3>
+<div class="image-grid">
+<div class="image-control" data-image-scope="hero" data-image-key="hero">
+<div class="image-preview square"><img alt="首屏主视觉预览"></div>
+<div class="image-copy"><strong>首屏主视觉</strong><p>建议使用纯色浅背景的正方形主体图。</p><div class="image-actions"><button class="button quiet" type="button" data-image-pick><svg><use href="#icon-upload"></use></svg><span>更换图片</span></button><input class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" data-image-input></div><p class="image-path" data-image-path></p></div>
+</div>
+<div class="image-control" data-image-scope="site" data-image-key="share">
+<div class="image-preview wide"><img alt="分享缩略图预览"></div>
+<div class="image-copy"><strong>分享缩略图</strong><p>用于微信、X 等平台分享，裁切为 16:9。</p><div class="image-actions"><button class="button quiet" type="button" data-image-pick><svg><use href="#icon-upload"></use></svg><span>更换图片</span></button><input class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" data-image-input></div><p class="image-path" data-image-path></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="editor-view" data-view="channels">
+<div class="view-heading"><div><p>内容</p><h2>五个栏目</h2></div><span class="view-tag">5 个固定入口</span></div>
+<div class="form-section compact">
+<label class="field"><span>栏目区标题</span><input type="text" data-path="channelsTitle"></label>
+</div>
+<div class="editor-list" id="channel-editors"></div>
+</section>
+
+<section class="editor-view" data-view="social">
+<div class="view-heading"><div><p>社交平台</p><h2>抖音与小红书</h2></div><span class="view-tag">2 个入口</span></div>
+<div class="form-section">
+<h3>栏目文案</h3>
+<div class="form-grid">
+<label class="field"><span>眉题</span><input type="text" data-path="follow.eyebrow"></label>
+<label class="field span-3"><span>标题</span><textarea data-path="follow.title" rows="2"></textarea><small>换行会显示在标题中。</small></label>
+<label class="field span-2"><span>介绍</span><textarea data-path="follow.description" rows="3"></textarea></label>
+<label class="field span-2"><span>未设置主页地址时的提示</span><input type="text" data-path="follow.status"></label>
+</div>
+</div>
+<div class="editor-list" id="social-editors"></div>
+</section>
+
+<section class="editor-view" data-view="about">
+<div class="view-heading"><div><p>页面信息</p><h2>关于与页脚</h2></div><span class="view-tag">公开页面</span></div>
+<div class="form-section">
+<h3>关于这里</h3>
+<div class="form-grid">
+<label class="field"><span>栏目类型</span><input type="text" data-path="about.type"></label>
+<label class="field span-1"><span>文章标题</span><input type="text" data-path="about.title"></label>
+<label class="field span-4"><span>正文</span><textarea data-path="about.body" rows="12"></textarea><small>空行分段；以 <code>### </code> 开头会生成小标题。</small></label>
+</div>
+</div>
+<div class="form-section">
+<h3>联系与页脚</h3>
+<div class="form-grid">
+<label class="field span-2"><span>联系邮箱</span><input type="email" data-path="site.email"></label>
+<label class="field span-2"><span>页脚版权文字</span><input type="text" data-path="site.footer"></label>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="busy" id="busy" hidden>
+<div class="busy-panel"><span class="spinner"></span><strong id="busy-title">正在发布</strong><p id="busy-detail">请稍候</p></div>
+</div>
+</body>
+</html>
