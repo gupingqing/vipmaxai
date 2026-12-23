@@ -82,8 +82,8 @@ h1 span{color:var(--blue);font-size:1.08em}
 #channels{background:#fff;padding:48px 0 68px}
 h2{font-size:clamp(26px,2.6vw,36px);letter-spacing:0;line-height:1.3}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:26px}
-.tile{background:#fff;border:1px solid #f0f0f2;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 3px 16px #17214008;transition:transform .25s,box-shadow .25s}
-@media(hover:hover){.tile:hover{transform:translateY(-5px);box-shadow:0 10px 25px #17214012}}
+.tile{background:#fff;border:1px solid #ececf0;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 10px 28px #17214012,0 2px 7px #17214008;transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.tile:hover{transform:translateY(-5px);box-shadow:0 18px 40px #1721401c,0 5px 12px #1721400f}}
 .tile .pic{width:100%}
 .copy{display:block;padding:17px 17px 22px}
 .caption{font-size:21px;font-weight:650;line-height:1.3;letter-spacing:0}
@@ -94,18 +94,20 @@ h2{font-size:clamp(26px,2.6vw,36px);letter-spacing:0;line-height:1.3}
 .eyebrow{font-size:12px;font-weight:650;color:#86868b;letter-spacing:.08em;margin-bottom:12px}
 .follow h2{font-size:clamp(29px,3.1vw,42px);line-height:1.24;max-width:12.5em}
 .follow-copy>p:last-child{font-size:15px;color:#6e6e73;margin-top:16px;line-height:1.75;max-width:26em}
-.social-links{display:grid;grid-template-columns:1fr;gap:0;padding-top:2px}
-.social-link{display:grid;grid-template-columns:34px minmax(0,1fr) 48px;align-items:center;gap:20px;min-height:116px;padding:24px 0;border-top:1px solid #e5e5e7;background:#fff;text-align:left;transition:border-color .2s}
-.social-link:last-of-type{border-bottom:1px solid #e5e5e7}
-.social-index{font:11px/1.4 "SFMono-Regular",Consolas,"Liberation Mono",monospace;color:#a1a1a6;letter-spacing:.06em;align-self:start;padding-top:9px}
+.social-links{display:grid;grid-template-columns:1fr;gap:14px;padding-top:2px}
+.social-link{display:grid;grid-template-columns:30px minmax(0,1fr) clamp(96px,11vw,132px) 46px;align-items:center;gap:18px;min-height:0;padding:16px;border:1px solid #ececf0;border-radius:16px;background:#fff;text-align:left;box-shadow:0 10px 28px #17214012,0 2px 7px #17214008;transition:transform .2s,border-color .2s,box-shadow .2s}
+.social-index{font:11px/1.4 "SFMono-Regular",Consolas,"Liberation Mono",monospace;color:#a1a1a6;letter-spacing:.06em}
 .social-copy{min-width:0}
 .social-copy strong,.social-copy span{display:block}
 .social-copy strong{font-size:clamp(26px,2.5vw,34px);font-weight:650;line-height:1.12;letter-spacing:0}
 .social-copy span{font-size:12px;color:#86868b;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.social-arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d2d2d7;border-radius:50%;color:#6e6e73;transition:color .2s,background .2s,border-color .2s,transform .2s}
-.social-link:hover{border-color:#c7c7cc}
+.social-media{display:block;width:100%;aspect-ratio:8/5;overflow:hidden;border-radius:11px;background:#f5f5f7;box-shadow:0 3px 12px #17214014}
+.social-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.social-arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d2d2d7;border-radius:50%;background:#fff;color:#6e6e73;transition:color .2s,background .2s,border-color .2s,transform .2s}
+.social-link:hover{border-color:#d8d8dd;transform:translateY(-3px);box-shadow:0 18px 40px #1721401c,0 5px 12px #1721400f}
+.social-link:hover .social-media img{transform:scale(1.035)}
 .social-link:hover .social-arrow{color:#fff;background:#1d1d1f;border-color:#1d1d1f;transform:translate(2px,-2px)}
-.social-status{min-height:22px;margin:16px 0 0 54px!important;font-size:12px!important;color:#86868b!important}
+.social-status{min-height:22px;margin:16px 0 0 16px!important;font-size:12px!important;color:#86868b!important}
 .social-status a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 footer{background:#fff}
 footer .wrap{font-size:13px;color:#65656a;padding:25px 0;gap:12px;flex-wrap:wrap}
@@ -134,7 +136,7 @@ article .next{color:var(--blue);margin-top:26px}
 #channels{padding:32px 0 42px}.grid{grid-template-columns:repeat(2,1fr);margin-top:20px;gap:14px}.tile{border-radius:17px}
 .tile:last-child{grid-column:span 2;display:grid;align-items:center;grid-template-columns:calc(50% - 7px) 1fr}
 .copy{padding:14px 12px}.desc{font-size:clamp(12px,3.28vw,14px)}.caption{font-size:clamp(16px,4.5vw,20px)}.caption:after{font-size:19px;width:20px;height:20px;line-height:19px}
-.follow{padding:46px 0 54px}.follow .wrap{grid-template-columns:1fr;gap:32px}.follow h2{max-width:15em}.social-link{grid-template-columns:25px minmax(0,1fr) 42px;gap:14px;min-height:92px;padding:18px 0}.social-copy strong{font-size:clamp(24px,7vw,30px)}.social-arrow{width:40px;height:40px}.social-status{margin-left:39px!important}
+.follow{padding:46px 0 54px}.follow .wrap{grid-template-columns:1fr;gap:32px}.follow h2{max-width:15em}.social-links{gap:12px}.social-link{grid-template-columns:22px minmax(0,1fr) 78px 38px;gap:10px;padding:12px;border-radius:14px}.social-copy span{font-size:11px;margin-top:4px}.social-media{border-radius:9px}.social-copy strong{font-size:clamp(23px,6.8vw,29px)}.social-arrow{width:36px;height:36px}.social-status{margin:14px 0 0 4px!important}
 iframe,img{max-width:100%}
 footer .wrap{justify-content:center;flex-direction:column;gap:5px}
 }
@@ -197,11 +199,13 @@ footer .wrap{justify-content:center;flex-direction:column;gap:5px}
 <button class="social-link" type="button" data-social="douyin" data-label="抖音">
 <span class="social-index" aria-hidden="true">01</span>
 <span class="social-copy"><strong>抖音</strong><span>短视频与日常实验</span></span>
+<span class="social-media" aria-hidden="true"><img src="assets/social-douyin.jpg" width="640" height="400" loading="lazy" decoding="async" alt=""></span>
 <span class="social-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 </button>
 <button class="social-link" type="button" data-social="xiaohongshu" data-label="小红书">
 <span class="social-index" aria-hidden="true">02</span>
 <span class="social-copy"><strong>小红书</strong><span>图文笔记与幕后记录</span></span>
+<span class="social-media" aria-hidden="true"><img src="assets/social-xiaohongshu.jpg" width="640" height="400" loading="lazy" decoding="async" alt=""></span>
 <span class="social-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 </button>
 <p class="social-status" id="social-status" role="status" aria-live="polite">主页地址正在整理，也可以先通过邮件联系。</p>
